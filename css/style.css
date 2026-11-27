@@ -1,0 +1,364 @@
+/* ============================================
+   style.css —— 全局自定义样式（清新校园风）
+   补充 Tailwind 之外的组件样式
+   ============================================ */
+
+:root {
+  --campus-50: #f0fdf4;
+  --campus-100: #dcfce7;
+  --campus-500: #22c55e;
+  --campus-600: #16a34a;
+  --campus-700: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 页面切换淡入动画 */
+.page {
+  animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ 按钮 ============ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background: var(--campus-500);
+  color: #fff;
+  padding: .625rem 1.5rem;
+  border-radius: .75rem;
+  font-weight: 600;
+  font-size: .875rem;
+  transition: background .2s, transform .1s;
+}
+.btn-primary:hover { background: var(--campus-600); }
+.btn-primary:active { transform: scale(.97); }
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background: #fff;
+  color: var(--campus-600);
+  padding: .625rem 1.5rem;
+  border-radius: .75rem;
+  font-weight: 600;
+  font-size: .875rem;
+  transition: transform .1s;
+}
+.btn-white:active { transform: scale(.97); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, .7);
+  padding: .55rem 1.4rem;
+  border-radius: .75rem;
+  font-weight: 600;
+  font-size: .875rem;
+  transition: background .2s;
+}
+.btn-outline:hover { background: rgba(255, 255, 255, .15); }
+
+/* ============ 表单 ============ */
+.input {
+  width: 100%;
+  padding: .625rem .875rem;
+  border: 1px solid #e5e7eb;
+  border-radius: .75rem;
+  font-size: .875rem;
+  outline: none;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+.input:focus {
+  border-color: var(--campus-500);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .15);
+}
+
+.field-label {
+  display: block;
+  font-size: .75rem;
+  color: #6b7280;
+  margin-bottom: .375rem;
+  font-weight: 500;
+}
+
+/* 登录/注册 Tab */
+.auth-tab {
+  padding: .5rem 1.5rem;
+  border-radius: .75rem;
+  font-size: .875rem;
+  font-weight: 500;
+  color: #6b7280;
+  transition: all .2s;
+}
+.auth-tab-active {
+  background: #fff;
+  color: var(--campus-600);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+  font-weight: 600;
+}
+
+/* ============ 首页统计卡片 ============ */
+.stat-card {
+  background: rgba(255, 255, 255, .2);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 1rem;
+  padding: 1rem .5rem;
+  text-align: center;
+  color: #fff;
+}
+
+/* ============ 功能卡片 ============ */
+.feature-card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(34, 197, 94, .15);
+}
+
+/* ============ 门店卡片 ============ */
+.store-card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+}
+
+/* ============ 标题 ============ */
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* ============ 个人中心 ============ */
+.gender-tag {
+  display: inline-block;
+  font-size: .75rem;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+}
+.gender-male { background: #dbeafe; color: #2563eb; }
+.gender-female { background: #fce7f3; color: #db2777; }
+
+.title-badge {
+  display: inline-block;
+  font-size: .75rem;
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #d97706;
+  font-weight: 600;
+}
+
+.achievement-card {
+  text-align: center;
+  padding: .75rem .25rem;
+  border-radius: .75rem;
+  transition: transform .15s;
+}
+.achievement-card.unlocked {
+  background: var(--campus-50);
+  border: 1px solid var(--campus-100);
+}
+.achievement-card.locked {
+  background: #f9fafb;
+  border: 1px dashed #e5e7eb;
+  opacity: .7;
+}
+.achievement-card:hover { transform: scale(1.04); }
+
+.card-item {
+  background: #f9fafb;
+  border: 1px solid #f3f4f6;
+  border-radius: .75rem;
+  padding: .75rem 1rem;
+  font-size: .875rem;
+  color: #4b5563;
+}
+
+.empty-state {
+  text-align: center;
+  color: #9ca3af;
+  font-size: .875rem;
+  padding: 1.5rem;
+}
+
+/* ============ Toast 动画 ============ */
+.toast-item {
+  animation: toastIn .25s ease;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ============ 筛选标签 ============ */
+.filter-tab {
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 500;
+  background: #fff;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+  transition: all .2s;
+  cursor: pointer;
+}
+.filter-tab:hover { border-color: var(--campus-300); color: var(--campus-600); }
+.filter-tab-active {
+  background: var(--campus-500);
+  color: #fff;
+  border-color: var(--campus-500);
+}
+
+/* ============ 菜品卡片 ============ */
+.dish-card {
+  background: #fff;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.dish-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(34, 197, 94, .15);
+}
+
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  font-size: .75rem;
+  background: var(--campus-50);
+  color: var(--campus-700);
+  padding: .15rem .5rem;
+  border-radius: 999px;
+}
+
+/* ============ 取消按钮 ============ */
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .625rem 1.5rem;
+  border-radius: .75rem;
+  font-weight: 600;
+  font-size: .875rem;
+  background: #f3f4f6;
+  color: #4b5563;
+  transition: background .2s;
+}
+.btn-cancel:hover { background: #e5e7eb; }
+
+/* ============ 榜单条目 ============ */
+.rank-item {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  background: #fff;
+  border-radius: .75rem;
+  padding: .875rem 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+  cursor: pointer;
+  transition: transform .15s, box-shadow .2s;
+}
+.rank-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, .1);
+}
+.rank-num {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  background: var(--campus-100);
+  color: var(--campus-700);
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+/* ============ 评价条目 ============ */
+.review-item {
+  background: #f9fafb;
+  border: 1px solid #f3f4f6;
+  border-radius: .75rem;
+  padding: .875rem 1rem;
+}
+
+/* ============ 热量列表项 ============ */
+.cal-item {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: #fff;
+  border-radius: .75rem;
+  padding: .75rem 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: border-color .2s;
+}
+.cal-item:hover { border-color: var(--campus-200); }
+.cal-check {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--campus-500);
+}
+
+/* ============ 称号图鉴 ============ */
+.title-item {
+  display: inline-block;
+  font-size: .75rem;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  margin: .2rem;
+}
+.title-current {
+  background: var(--campus-500);
+  color: #fff;
+  font-weight: 700;
+}
+.title-unlocked {
+  background: var(--campus-100);
+  color: var(--campus-700);
+}
+.title-locked {
+  background: #f3f4f6;
+  color: #9ca3af;
+}

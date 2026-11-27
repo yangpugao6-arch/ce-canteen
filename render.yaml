@@ -1,0 +1,12 @@
+# Render 蓝图：把本项目推送到 GitHub 后，在 Render 用「New + Blueprint」一键部署
+services:
+  - type: web
+    name: ce-canteen
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 1 --worker-class gthread --threads 8
+    envVars:
+      # 在 Render 控制台手动填写 Supabase 的 PostgreSQL 连接串（sync: false 表示不从本文件同步）
+      - key: DATABASE_URL
+        sync: false

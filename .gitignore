@@ -1,0 +1,18 @@
+# 本地数据库（含用户数据，勿提交到云端）
+data.db
+data.db-journal
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 环境变量
+.env
+
+# 打包产物
+dist/
+build/
+*.spec
+
+# Trae 内部缓存
+.trae-html-share-packages/
